@@ -47,4 +47,49 @@ capitains::repos:
   cibase: 'repositoryOwner/repositoryName'
 ```
 
-4. If this new corpus includes a new namespace, see [Add a namespace](#addanamespace)
+4. If this new corpus includes a new namespace, see [New namespace](#new-cts-namespace)
+
+## New CTS Namespace
+
+1. Open https://github.com/OpenGreekAndLatin/leipzig_cts/blob/master/modules/capitains/templates/app.py.erb . This file is a python script that will be completed for some variable by puppet with Ruby. 
+
+### If your namespace fits an existing collection
+
+2. Find the dispatcher function that has the decorator for your collection. If you are dealing with latin litterature, this would be `@dispatcher.inventory("urn:perseus:latinLit")`
+
+```python
+@dispatcher.inventory("urn:perseus:latinLit")
+def dispatchLatinLit(collection, path=None, **kwargs):
+    if collection.id.startswith("urn:cts:latinLit:"):
+        return True
+    return False
+```
+
+3. Simply had a statement that will return True. The collection object is a [MyCapytain collection object](http://mycapytain.readthedocs.io/en/latest/MyCapytain.api.html#module-MyCapytain.resources.prototypes.metadata)
+
+
+### If your namespace needs a new collection
+
+1. Create a new Prototype text inventory following by adding this line at the top of the file but after
+
+```python
+tic = TextInventoryCollection()
+```
+
+following the example
+
+```python
+fro = PrototypeTextInventory("urn:perseus:froLit", parent=tic)
+fro.set_label("Ancient French", "eng")
+fro.set_label("Ancien Francais", "fre")
+```
+
+2. Create a new Dispatcher filter sending to this PrototypeTextInventory
+
+```python
+@dispatcher.inventory("urn:perseus:froLit")
+def dispatchFroLit(collection, path=None, **kwargs):
+    if collection.id.startswith("urn:cts:froLit:"):
+        return True
+    return False
+```
