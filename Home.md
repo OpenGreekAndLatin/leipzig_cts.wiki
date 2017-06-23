@@ -93,3 +93,13 @@ def dispatchFroLit(collection, path=None, **kwargs):
         return True
     return False
 ```
+
+## Upgrade Packages
+
+```bash
+cd /local/www-data/capitains-app
+# Example : MyCapytain
+sudo venvs/bin/pip install --upgrade MyCapytain
+#Restart the server
+sudo /etc/init.d/gunicorn restart
+```
