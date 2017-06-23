@@ -27,3 +27,24 @@ sudo /etc/init.d/gunicorn restart
 - Find the line starting with `-e git+https://github.com/OpenGreekAndLatin/cts_leipzig_ui.git`
 - In this line, replace the hash. For example, `-e git+https://github.com/OpenGreekAndLatin/cts_leipzig_ui.git@a3a09fc#egg=cts_leipzig_ui` could become `-e git+https://github.com/OpenGreekAndLatin/cts_leipzig_ui.git@abcabcf#egg=cts_leipzig_ui`
 - Commit.
+
+## Add a corpus
+
+1. Go to https://github.com/OpenGreekAndLatin/leipzig_cts/blob/master/data/common.yaml
+2. In this file, find
+
+```yaml
+capitains::repos: 
+  - name: 'canonical-latinLit'
+  cibase: 'PerseusDL/canonical-latinLit'
+```
+
+3. Add a new line with the following scheme (repositoryName and repositoryOwner refer to github infos)
+
+```yaml
+capitains::repos: 
+  - name: 'repositoryName'
+  cibase: 'repositoryOwner/repositoryName'
+```
+
+4. If this new corpus includes a new namespace, see [Add a namespace](#addanamespace)
